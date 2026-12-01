@@ -1,37 +1,33 @@
-from blog.datos import estados_post, etiquetas_blog
-
+from .configuracion import estados_post
 
 def validar_post(post):
 
-    if not isinstance(post, dict):
-        return False, "No es un diccionario"
+    print("ID:", hasattr(post, "id"), type(post.id))
+    print("Título:", repr(post.titulo))
+    print("Contenido:", repr(post.contenido))
+    print("Autor:", hasattr(post.autor, "nombre"))
+    print("Tags:", repr(post.tags), type(post.tags))
+    print("Estado:", repr(post.estado))
 
-    claves = ["id", "titulo", "contenido", "autor", "tags", "estado"]
+    if not hasattr(post, "id"):
+        return False, "Post inválido"
 
-    for clave in claves:
-        if clave not in post:
-            return False, f"Falta la clave {clave}"
+    if not isinstance(post.id, int):
+        return False, "ID inválido"
 
-    if not isinstance(post["titulo"], str) or not post["titulo"].strip():
-        return False, "Título vacío o inválido"
+    if not isinstance(post.titulo, str) or not post.titulo.strip():
+        return False, "Título vacío"
 
-    if not isinstance(post["contenido"], str) or not post["contenido"].strip():
-        return False, "Contenido vacío o inválido"
+    if not isinstance(post.contenido, str) or not post.contenido.strip():
+        return False, "Contenido vacío"
 
-    if post["estado"] not in estados_post:
-        return False, "Estado inválido"
-
-    if not isinstance(post["autor"], dict):
+    if not hasattr(post.autor, "nombre"):
         return False, "Autor inválido"
 
-    if not post["autor"].get("nombre") or not post["autor"].get("bio"):
-        return False, "Faltan datos del autor"
-
-    if not isinstance(post["tags"], list) or not post["tags"]:
+    if not isinstance(post.tags, list) or not post.tags:
         return False, "Tags inválidos"
 
-    for tag in post["tags"]:
-        if not isinstance(tag, str) or tag not in etiquetas_blog:
-            return False, f"Tag inválido: {tag}"
+    if post.estado not in estados_post:
+        return False, "Estado inválido"
 
-    return True, "Correcto"
+    return True, "Post válido"
