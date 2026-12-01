@@ -75,7 +75,3 @@ if __name__ == "__main__":
 
     
  
-            break
-
-        else:
-            print("Opción incorrecta. Elegí un número del 1 al 5.")
