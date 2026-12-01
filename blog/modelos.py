@@ -1,4 +1,4 @@
-from .datos import estados_post
+from .validaciones import validar_post as validar_post_funcion
 class Autor:
     def __init__(self, nombre, bio, especialidad="", redes_sociales=None):
         self.nombre = nombre
@@ -57,6 +57,8 @@ class Post:
         )
 
 
+
+
 class Blog:
     def __init__(self, posts=None):
         self.posts = posts if posts is not None else []
@@ -68,42 +70,25 @@ class Blog:
             print(f"Estado: {post.estado}")
             print("-" * 30)
 
-    def buscar_por_titulo(self, termino):
-        resultados = []
-
-        for post in self.posts:
-            if termino.lower() in post.titulo.lower():
-                resultados.append(post)
-
-        return resultados
-
-    def filtrar_por_tag(self, tag):
-        resultados = []
-
-        for post in self.posts:
-            if tag.lower() in [t.lower() for t in post.tags]:
-                resultados.append(post)
-
     def validar_post(self, post):
-        return (
-            isinstance(post, Post)
-            and isinstance(post.autor, Autor)
-            and isinstance(post.titulo, str)
-            and bool(post.titulo.strip())
-            and isinstance(post.contenido, str)
-            and bool(post.contenido.strip())
-            and isinstance(post.tags, list)
-            and len(post.tags) > 0
-            and all(isinstance(tag, str) and tag.strip() for tag in post.tags)
-            and post.estado in estados_post
-        )
+        if not isinstance(post, Post):
+            return False, "El post debe ser un objeto Post"
+
+        return validar_post_funcion(post)
 
     def crear_post(self, post):
-        if self.validar_post(post):
-            self.posts.append(post)
-            return True
+        if any(p.id == post.id for p in self.posts):
+            print("Error: el ID ya existe.")
+            return False
 
-        return False
+        valido, mensaje = self.validar_post(post)
+
+        if not valido:
+            print("Error de validación:", mensaje)
+            return False
+
+        self.posts.append(post)
+        return True
 
     def obtener_posts(self):
         return self.posts
@@ -111,7 +96,3 @@ class Blog:
     def a_diccionario(self):
         return [post.a_diccionario() for post in self.posts]
 
-    @classmethod
-    def desde_diccionario(cls, datos):
-        posts = [Post.desde_diccionario(post) for post in datos]
-        return cls(posts)
