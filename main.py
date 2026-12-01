@@ -1,58 +1,80 @@
+from blog.modelos import Blog
 from blog.menu import mostrar_menu
+from blog.datos import posts,guardar_posts
 from blog.operaciones import (
-    cargar_posts,
     listar_posts,
     buscar_por_titulo,
-    filtrar_por_tag
-)
-from blog.validaciones import validar_post
+    filtrar_por_tag,
+    crear_post,
+    agregar_post
+) 
+from blog.validaciones import validar_post  
+print(guardar_posts)
+blog = Blog(posts)
+nuevo_post = None
 
 
-if __name__ == "__main__":
+nuevo_post = None
 
-    posts = cargar_posts()
+if __name__ == "__main__":  
+ while True:
+    opcion = mostrar_menu()
 
-    while True:
+    if opcion is None:
+        continue
 
-        opcion = mostrar_menu()
+    elif opcion == 1:
+        listar_posts(posts)
 
-        if opcion is None:
-            continue
+    elif opcion == 2:
+        termino = input("Ingrese el título que desea buscar: ")
+        resultados = buscar_por_titulo(posts, termino)
 
-        elif opcion == 1:
-            listar_posts(posts)
+        if resultados:
+            listar_posts(resultados)
+        else:
+            print("No se encontraron publicaciones.")
 
-        elif opcion == 2:
-            termino = input("Ingrese el título que desea buscar: ")
-            resultados = buscar_por_titulo(posts, termino)
+    elif opcion == 3:
+        tag = input("Ingrese el tag que desea buscar: ")
+        resultados = filtrar_por_tag(posts, tag)
 
-            if resultados:
-                listar_posts(resultados)
+        if resultados:
+            listar_posts(resultados)
+        else:
+            print("No se encontraron publicaciones con ese tag.")
+
+    elif opcion == 4:
+        nuevo_post = crear_post(blog)
+
+    elif opcion == 5:
+        print("\n===== RESULTADO DE VALIDACIÓN =====")
+
+        for post in posts:
+            valido, mensaje = validar_post(post)
+
+            if valido:
+                print("Post ID:", post.id, "- POST VÁLIDO")
             else:
-                print("No se encontraron publicaciones.")
+                print("Post ID:", post.id, "- POST INVÁLIDO:", mensaje)
 
-        elif opcion == 3:
-            tag = input("Ingrese el tag que desea buscar: ")
-            resultados = filtrar_por_tag(posts, tag)
+    elif opcion == 6:
+     if nuevo_post is not None:
+        guardar_posts(blog.posts)
+        print("Publicación guardada en JSON correctamente")
+        nuevo_post = None
+     else:
+        print("No hay ninguna publicación pendiente para guardar.")
 
-            if resultados:
-                listar_posts(resultados)
-            else:
-                print("No se encontraron publicaciones con ese tag.")
+    elif opcion == 7:
+     print("Has salido del programa")
+     break
 
-        elif opcion == 4:
-            print("\n===== RESULTADO DE VALIDACIÓN =====")
+    else:
+        print("Opción incorrecta. Elegí un número del 1 al 7.")
 
-            for post in posts:
-                valido, mensaje = validar_post(post)
-
-                if valido:
-                    print("Post ID:", post.get("id"), "- POST VÁLIDO")
-                else:
-                    print("Post ID:", post.get("id"), "- POST INVÁLIDO:", mensaje)
-
-        elif opcion == 5:
-            print("Gracias por utilizar el sistema de blog.")
+    
+ 
             break
 
         else:
