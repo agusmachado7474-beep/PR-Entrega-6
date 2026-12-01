@@ -84,47 +84,19 @@ Este mecanismo permite mantener sincronizada la información del programa con el
 
 5. Organización del proyecto
 
-blog/
-│
-├── blog/
-│   ├── __init__.py
-│   ├── datos.py
-│   ├── menu.py
-│   ├── modelos.py
-│   ├── operaciones.py
-│   ├── validaciones.py
-│   └── json/
-│       └── posts.json
-│
-└── main.py
-
-Módulo
-
 Función
 
-main.py
+main.py: Coordina la ejecución del programa.
 
-Coordina la ejecución del programa.
+modelos.py: Define las clases Autor, Post y Blog.
 
-modelos.py
+datos.py: Gestiona la carga y el guardado de datos JSON.
 
-Define las clases Autor, Post y Blog.
+menu.py: Presenta las opciones al usuario.
 
-datos.py
+operaciones.py: Contiene las operaciones del blog.
 
-Gestiona la carga y el guardado de datos JSON.
-
-menu.py
-
-Presenta las opciones al usuario.
-
-operaciones.py
-
-Contiene las operaciones del blog.
-
-validaciones.py
-
-Controla la validez de los datos ingresados.
+validaciones.py: Controla la validez de los datos ingresados.
 
 6. Funcionalidades
 
@@ -159,24 +131,6 @@ Modularización e importación de módulos.
 Para ejecutar la aplicación desde la carpeta principal del proyecto:
 
 py main.py
-
-9. Objetivos de aprendizaje
-
-El desarrollo de esta versión permitió profundizar los conocimientos sobre:
-
-Creación y utilización de clases y objetos.
-
-Organización del código mediante módulos.
-
-Separación de responsabilidades.
-
-Conversión de objetos a estructuras de datos compatibles con JSON.
-
-Lectura y escritura de archivos.
-
-Persistencia de información.
-
-Validación y administración de datos.
 
 Autor
 
